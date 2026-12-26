@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Putzteufel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Löschen per Knopfdruck.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DFE8E7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Putzteufel">
+<meta property="og:title" content="Putzteufel">
+<meta property="og:description" content="Löschen per Knopfdruck.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="top">
+      <span class="brand">Putzteufel</span>
+      <button type="button" id="sound" class="pill">Ton an</button>
+    </div>
+    <h1>Löschen:</h1>
+    <p id="summary"></p>
+  </header>
+  <main id="scroll">
+    <div id="list"></div>
+    <button type="button" id="restore">Alles wiederherstellen</button>
+    <p class="note">Keine Sorge: Diese App löscht nichts. Es ist alles noch da, auch das Internet.</p>
+  </main>
+</div>
+
+<div id="scrim" hidden>
+  <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="headline">
+    <div class="words">
+      <h2 id="headline"></h2>
+      <p id="status" aria-live="polite"></p>
+    </div>
+    <div class="map">
+      <div id="blocks" aria-hidden="true"></div>
+      <div id="stamp" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
+    </div>
+    <div class="foot">
+      <div id="working">
+        <div class="line"><span>Bitte nicht ausschalten</span><span id="percent"></span></div>
+        <div class="bar"><div id="fill"></div></div>
+      </div>
+      <button type="button" id="done">Sehr gut</button>
+    </div>
+  </div>
+</div>
+
+<script src="items.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
