@@ -1,5 +1,7 @@
 # Putzteufel web app
 
+Version 1.0.2
+
 A joke page in German that pretends to delete things. It deletes nothing, collects nothing and works offline after the first visit.
 
 - Buttons and jokes: `items.js`

@@ -51,7 +51,7 @@ main::-webkit-scrollbar { display: none; }
   display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 20px; color: #48636A;
 }
 .gone svg { flex: none; width: 26px; fill: none; stroke: #0B6470; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
-#restore { width: 100%; min-height: 52px; margin-top: 11px; border: 2px solid #0B6470; border-radius: 14px; background: transparent; color: #0B5660; font-size: 18px; font-weight: 700; }
+#end { width: 100%; min-height: 52px; margin-top: 11px; border: 2px solid #0B6470; border-radius: 14px; background: transparent; color: #0B5660; font-size: 18px; font-weight: 700; }
 .note { margin-top: 12px; font-size: 15px; line-height: 1.35; text-align: center; color: #37535A; }
 
 #scrim { position: fixed; inset: 0; display: flex; align-items: flex-end; justify-content: center; background: rgba(8,26,30,.55); animation: fade .16s; }
@@ -88,6 +88,14 @@ h2#headline { font: 700 31px/1.08 "Bricolage", sans-serif; letter-spacing: -.01e
 @keyframes fade { from { opacity: 0; } }
 @keyframes up { from { transform: translateY(60%); } }
 @keyframes stamp { from { transform: scale(2.2) rotate(-18deg); opacity: 0; } }
+
+#message { position: fixed; inset: 0; padding: 24px; display: flex; align-items: center; justify-content: center; background: rgba(8,26,30,.55); animation: fade .16s; }
+#card { width: 100%; max-width: 340px; padding: 30px 16px 16px; border-radius: 26px; background: #FFF; color: #10282D; text-align: center; animation: pop .2s cubic-bezier(.2,.8,.2,1); }
+#card h2 { font: 700 17px/1.3 "Bricolage", sans-serif; }
+#card b { display: block; margin-bottom: 8px; font-size: 30px; line-height: 1.1; letter-spacing: -.01em; }
+#ok { width: 100%; min-height: 56px; margin-top: 26px; border: 0; border-radius: 14px; background: #0B5660; color: #FFF; font-size: 20px; font-weight: 700; }
+#ok:active { background: #0E2E35; }
+@keyframes pop { from { transform: scale(.9); opacity: 0; } }
 
 /* Low windows, e.g. a phone held sideways */
 @media (max-height: 620px) {

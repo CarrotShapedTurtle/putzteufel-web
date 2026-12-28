@@ -162,6 +162,11 @@ function show(item, p) {
   if (p < 1) setText($('status'), p < 0.3 ? 'Wird gesucht …' : p < 0.8 ? item.working : 'Reste werden weggewischt …');
 }
 
+// Gives the back gesture something to close instead of leaving the page
+function rememberBack() {
+  if (!history.state || !history.state.panel) { try { history.pushState({ panel: true }, ''); } catch (e) {} }
+}
+
 function work(item) {
   drawBlocks(items.indexOf(item));
   $('headline').textContent = item.name + (item.plural ? ' werden' : ' wird') + ' gelöscht';
@@ -171,7 +176,7 @@ function work(item) {
   show(item, 0);
   $('scrim').hidden = false;
   $('app').inert = true;
-  if (!history.state || !history.state.panel) { try { history.pushState({ panel: true }, ''); } catch (e) {} }
+  rememberBack();
 
   const length = MIN_MS + Math.random() * (MAX_MS - MIN_MS);
   const start = performance.now();
@@ -208,13 +213,28 @@ function close() {
 
 $('done').addEventListener('click', () => { clickSound(); close(); });
 $('sound').addEventListener('click', () => { soundOn = !soundOn; clickSound(); refresh(); });
-$('restore').addEventListener('click', () => {
-  clickSound(); gone.clear(); refresh();
-  $('scroll').scrollTo({ top: 0, behavior: 'smooth' });
-});
 
-// Back gesture: ignored while working, closes the confirmation afterwards
+// "Sitzung beenden": show the message, then start afresh for the next person
+$('end').addEventListener('click', () => {
+  if (current) return;
+  clickSound(); buzz(18);
+  $('message').hidden = false;
+  $('app').inert = true;
+  rememberBack();
+  $('ok').focus({ preventScroll: true, focusVisible: false });
+});
+function endSession() {
+  $('message').hidden = true;
+  $('app').inert = false;
+  gone.clear();
+  refresh();
+  $('scroll').scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('ok').addEventListener('click', () => { clickSound(); endSession(); });
+
+// Back gesture: ignored while working, closes the confirmation or the message
 addEventListener('popstate', () => {
+  if (!$('message').hidden) return endSession();
   if (!current) return;
   if (finished) close();
   else { try { history.pushState({ panel: true }, ''); } catch (e) {} }
